@@ -1,8 +1,14 @@
+// time: O(V * E)
+// space: O(V)
+
+// TLDR:
+// Repeatedly test out each edge to see if the optimal costs we know leads to a new optimal cost
+
 // Pseudocode:
-// costs INF for each node besides starting node
-// |V|-1 iterations:
-    // for each edge:
-        // update edge
+    // set costs INF for each node besides starting node
+    // for |V|-1 iterations: O(V)
+        // for each edge: O(E)
+            // update edge
 
 // ============================== Example: ============================== 
 // https://leetcode.com/problems/cheapest-flights-within-k-stops

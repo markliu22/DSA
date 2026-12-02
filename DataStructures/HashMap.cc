@@ -71,7 +71,6 @@ int main() {
 }
 */
 
-
 /*
 Idea:
 The "easy" solution for this problem is simply to create an array large enough to accommodate the entire range of keys. This would seem to be the intended first solution, since the range of allowed keys is non-negative and constrained to 10^6, which is not unmanageable.

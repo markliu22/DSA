@@ -12,11 +12,23 @@ public:
 	Node(int k, int v, Node *n): key{k}, val{v}, next{n} {}
 };
 
-// TODO: use template
 class HashMap {
 public:
 	const static int size = 19997;
-	const static int mult = 12582917;
+	// Choose a prime num slighly above problem's max call count of 10^4.
+	// Using a prime num bucket count helps distribute keys more evenly.
+	// Prime bucket count intuition (key % M):
+		// If key and M share a factor g > 1, key % M is always a multiple of g,
+		// restricting keys to a subset of buckets and causing pileups.
+		// Example with even keys (0, 2, 4, 6, 8, 10, 12...):
+		// - M = 6 (composite): shares factor 2 -> hits {0, 2, 4}, skips {1, 3, 5}.
+		// - M = 7 (prime): coprime with 2 -> cycles through {0, 2, 4, 6, 1, 3, 5}, hitting all buckets.
+		// For stepped keys (a + k*d), cycle length is M / gcd(d, M). A prime M is coprime
+		// with any non-multiple step d, maximizing full-table cycling (heuristic, not a cure-all).
+
+	const static int mult = 12582917; 
+	// Mult by a large num mixes bits before taking % size, which helps consecutive/patterned keys land in different buckets instead of adjacent ones
+
 	// array of linked lists (Node pointers)
 	Node *data[size];
 
@@ -36,10 +48,8 @@ public:
 
 	int get(int key) {
 		int h = hash(key);
-		// get linked list at this hash/index
-		Node *node = data[h];
-		// keep traversing until the keys match
-		while(node != NULL) {
+		Node *node = data[h]; // get linked list at this hash/index
+		while(node != NULL) { // keep traversing until the keys match
 			if(node->key == key) return node->val;
 			node = node->next;
 		}

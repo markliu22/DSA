@@ -65,6 +65,9 @@
     - In this case, there's no well-defined shortest simple path; a path can keep improving on the V-th edge relaxation forever
     - This why, standard Bellman-Ford often runs a V-th pass (additional check after V-1 passes)
         - If any edge u->v can still be relaxed (dist[u] + w < dist[v]), we've detected a negative-weight cycle
+
+- Passes 1 thru V-1: compute shortest paths (assuming no negative cycles)
+- Pass V: check if an edge can still be improved. If yes, contains negative cycle. If no, If no, every shortest distance is settled and there is no reachable negative cycle.
 */
 
 // ============================== Example: ============================== 

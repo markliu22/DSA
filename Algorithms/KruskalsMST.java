@@ -1,8 +1,21 @@
-// ref: Leetcode Connecting Cities With Minimum Cost
+// MST: subset of edges in a i) Connected, ii) Weighted, iii) Undirected graph that connects all vertices
+// w/out cyclecs & w/ min total edge weight
 
+// time: O(ElogE)
+// space: O(V + E)
+
+// ============================= ref: Leetcode Connecting Cities With Minimum Cost =============================
 // note: unionfind find() is basically O(1) with path compression, rank, etc.
 
-// constantly pick edge with min cost, if edge nodes not already in same component, can use this edge
+// Kruskal's:
+    // constantly pick edge with min cost, if edge nodes not already in same component, can use this edge
+
+// ASIDE:
+    // Compare with Prim's
+    // Kruskal's: Edge-based
+        // Better for sparse graphs (fewer edges)
+    // Prim's: Vertex-based
+        // Better for dense graphs (many edges)
 
 class Solution {
     class UnionFind {

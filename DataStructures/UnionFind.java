@@ -120,7 +120,7 @@
     }
 
 
-// =============================================================================
+// =========================== Full Class Implementation ===========================
 
 import java.util.ArrayList;
 import java.util.List;
@@ -180,7 +180,7 @@ class UnionFind {
     }
 }
 
-// =========================== Example: Number of Islands 2 ==================== 
+// =========================== Example: Number of Islands 2 =========================== 
 
 public List<Integer> numIslands2(int m, int n, int[][] positions) {
     List<Integer> res = new ArrayList<>(positions.length);

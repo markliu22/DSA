@@ -1,19 +1,23 @@
 // Existence of Eulerian Path:
-// A path that visits every edge exactly once.
-// Choosing the wrong starting nodes can lead to having unreachable edges.
+    // A path that visits every edge exactly once.
+    // Choosing the wrong starting nodes can lead to having unreachable edges.
 
 // Eulerian Circuit: 
-// An Eulerian Path that starts and ends on the same node.
-// If you know the graph cotnains an Eulerian Circuit, can start and end on any node.
+    // An Eulerian Path that starts and ends on the same node.
+    // If you know the graph contains an Eulerian Circuit, can start and end on any node.
 
 // Conditions for Eulerian Path/Circuit:
-// Undirected Graph:
-    // Eulerian Path - either every vertex has even degree OR exactly 2 vertices have odd degree
-    // Eulerian Circuit - every vertex has even degree
 
-// Directed Graph:
-    // Eulerian Path - at most 1 vertex has [outDegree - inDegree = 1] AND at most 1 vertex has [inDegree - outDegree = 1]. All other vertices have equal inDegree and outDegree
-    // Eulerian Circuit - Every vertex has equal inDegree and outDegree
+
+// DAG:
+    // Eulerian Path   : TLDR: inDeg & outDeg of nodes cannot be too drastically different
+        // specifically, at most 1 node has [ outDeg = inDeg + 1 ] && at most 1 node has [ inDeg = outDeg + 1 ]
+        // all other vertices have inDeg = outDeg
+    // Eulerian Circuit: Every node has inDeg = outDeg
+
+// Undirected Graph:
+    // Eulerian Path   : Either every node has even degree OR exactly 2 vertices have odd degree
+    // Eulerian Circuit: Every node has even degree
 
 // ---------------------------------------------------------------------------------------------------------------------
 

@@ -108,3 +108,70 @@ class Solution {
         return res;
     }    
 }
+
+// ============================================ Ex: Leetcode Valid Arrangement of Pairs ============================================
+
+// time: O(V + E)
+// space: O(V + E)
+
+// Just Eulerian Path (DFS w addFirst path when stuck crinkle) but also:
+    // need to convert consecutive nodes into pairs, return list
+
+class Solution {
+    List<Integer> path = new LinkedList<>();
+
+    private void dfs(Map<Integer, Deque<Integer>> g, int curr) {
+        if(!g.containsKey(curr)) {
+            path.add(curr); // we have no outNeighbours, we're the end node
+            return;
+        }
+
+        // else, have outNeighbours to explore
+        Deque<Integer> outNeighbours = g.get(curr);
+        while(!outNeighbours.isEmpty()) {
+            dfs(g, outNeighbours.pollFirst());
+        }
+
+        path.addFirst(curr); // we've explored all outNeighbours, stuck, addFirst to path
+    }
+
+    public int[][] validArrangement(int[][] pairs) {
+        Map<Integer, Deque<Integer>> g = new HashMap<>();
+        Map<Integer, Integer> inDeg = new HashMap<>(); 
+        Map<Integer, Integer> outDeg = new HashMap<>();
+
+        // build graph
+        for(int[] pair : pairs) {
+            int from = pair[0], to = pair[1];
+
+            if(!g.containsKey(from)) g.put(from, new ArrayDeque<>());
+            g.get(from).addLast(to);
+
+            inDeg.put(to, inDeg.getOrDefault(to, 0) + 1);
+            outDeg.put(from, outDeg.getOrDefault(from, 0) + 1); 
+        }
+
+        // Eulerian Path, we care about particular start node (need condition outDeg = inDeg + 1)
+        int start = pairs[0][0];
+        for(int node : outDeg.keySet()) {
+            int outDegCount = outDeg.get(node);
+            int inDegCount = inDeg.getOrDefault(node, 0);
+
+            if(outDegCount == inDegCount + 1) {
+                start = node;
+                break;
+            }
+        }
+
+        dfs(g, start);
+
+        // build res
+        int[][] res = new int[pairs.length][2];
+        List<Integer> nodes = new ArrayList<>(path);
+        for(int i = 0; i < pairs.length; ++i) {
+            res[i][0] = nodes.get(i);
+            res[i][1] = nodes.get(i + 1);
+        }
+        return res;
+    }
+}

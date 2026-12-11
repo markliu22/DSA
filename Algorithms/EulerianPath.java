@@ -66,35 +66,45 @@
 
 // ============================================ Ex: Leetcode Reconstruct Itinerary ============================================
 
-// Only difference is using PQ since question asks to visit airports in samllest lexical order
-class Solution {
+// time: O(ElogE)
+    // Eulerian Path just DFS w addFirst to res when stuck crinkle
+    // V = num unique airports (at most E + 1)
+    // E = tickets.size()
+// space: O(V + E)
 
+// Regular Eulerian Path except:
+    // i) gotta use pq during dfs exploration b/c need res in lexical order
+    // ii) don't gotta worry about Eulerian Path start node calculation b/c says to start at node "JFK"
+
+class Solution {
     List<String> res = new LinkedList<>();
 
-    private void dfs(Map<String,PriorityQueue<String>> adj, String current) {
-        while(adj.containsKey(current) && !adj.get(current).isEmpty()) {
-            String next = adj.get(current).poll();
-            dfs(adj,next);
+    private void dfs(Map<String, PriorityQueue<String>> g, String curr) {
+        if(!g.containsKey(curr)) {
+            res.addFirst(curr); // we have no outneighbours, we're the end node
+            return;
         }
 
-        // !!!
-        res.addFirst(current);
+        // have outneighbours to explore
+        PriorityQueue<String> outNeighbors = g.get(curr);
+        while(!outNeighbors.isEmpty()) {
+            dfs(g, outNeighbors.poll());
+        }
+
+        res.addFirst(curr); // we've explored all outneighbours, stuck, addFirst to res
     }
 
     public List<String> findItinerary(List<List<String>> tickets) {
-        // build graph
-        Map<String, PriorityQueue<String>> graph = new HashMap<>();
+        Map<String, PriorityQueue<String>> g = new HashMap<>();
         for(List<String> ticket : tickets) {
-            String from = ticket.get(0);
-            String to = ticket.get(1);
+            String from = ticket.get(0), to = ticket.get(1);
+            if(!g.containsKey(from)) g.put(from, new PriorityQueue<>());
 
-            if(!graph.containsKey(from)) graph.put(from, new PriorityQueue<>());
-            graph.get(from).add(to);
+            g.get(from).add(to);
         }
 
-        // Eulerian Path is just DFS with the addFirst to res when stuck crinkle
-        dfs(graph, "JFK");
+        dfs(g, "JFK");
 
         return res;
-    }
+    }    
 }

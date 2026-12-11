@@ -1,5 +1,5 @@
 // time: O(V + E)
-    // TLDR: just dfs essentially, with pop last / addFirst to res crinkle
+    // TLDR: just DFS, with addFirst to res when stuck crinkle
 // space: O(V + E)
 
 // Eulerian Path:

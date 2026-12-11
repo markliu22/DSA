@@ -9,7 +9,7 @@
 // Conditions for Eulerian Path/Circuit:
 
 
-// DAG:
+// Directed Graphs (NOTE: even ones w cycles, not necessarily DAGs, in fact, most DAGs don't even have Eulerian Path):
     // Eulerian Path   : TLDR: inDeg & outDeg of nodes cannot be too drastically different
         // specifically, at most 1 node has [ outDeg = inDeg + 1 ] && at most 1 node has [ inDeg = outDeg + 1 ]
         // all other vertices have inDeg = outDeg
